@@ -1,26 +1,212 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================================================
+   DIFFO — design tokens
+   Spec: docs/DESIGN_SYSTEM.md
+
+   Tailwind v4 is CSS-first: tokens declared in @theme become utilities
+   (--color-ink -> bg-ink / text-ink). There is deliberately no
+   tailwind.config.js — this file is the single source of truth.
+
+   SCOPE NOTE: this file currently carries only the tokens the navigation
+   consumes, plus shared foundations. The full type scale, spacing scale,
+   shadows and section rhythm from DESIGN_SYSTEM.md §1–§13 are deferred
+   until the components that need them are built.
+   ========================================================================== */
+
+@theme {
+  /* --- Colour (DESIGN_SYSTEM §3.1) -------------------------------------
+     Only base values are declared. The opacity ramp (Ink-72 / 52 / 32 / 12)
+     is expressed with Tailwind's modifier syntax — text-ink/72, border-ink/12
+     — which produces the same result without four extra tokens to keep in
+     sync.
+
+     Named `iris`, not `blue`, for two reasons: it is the colour of the eye
+     in the logo, and `--color-blue-*` already exists in Tailwind's default
+     palette, so reusing that name would collide. */
+  --color-ink: #0a0a0b; /* Not pure black, so photographs stay the darkest thing on screen */
+  --color-paper: #faf9f7; /* Warm off-white, chosen to sit with the sunset photography */
+  --color-paper-2: #f2f0ec;
+  --color-iris: #1a1ae6; /* PROVISIONAL — must be resampled from the vector logo (§16) */
+
+  /* --- Motion (DESIGN_SYSTEM §12.1) ------------------------------------
+     One curve for the entire site. Fast departure, long graceful settle.
+     `exit` is used only by elements leaving the screen — leaving is always
+     faster than arriving. */
+  --ease-focus: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* --- Radius (DESIGN_SYSTEM §6) ---------------------------------------
+     Radius is a function of role, not size: content you look at is square or
+     8px, chrome you touch is a full pill. The mark is an eye — a circle — so
+     interactive elements are circular in spirit.
+
+     These deliberately override Tailwind's defaults, which do not line up
+     (its `rounded-md` is 6px, ours is 8px; its `rounded-lg` is 8px, ours is
+     12px). Redefining the names rather than inventing new ones means
+     `rounded-lg` means the same thing in this codebase as it does in the
+     spec, and there is no second scale to remember. */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* --- Type families (DESIGN_SYSTEM §1.1) ------------------------------
+     Wired to the next/font variables set in app/layout.js. */
+  --font-display: var(--font-bodoni), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* --- Type scale (DESIGN_SYSTEM §1.2) ---------------------------------
+     Fluid between the mobile and desktop values in the spec. Each token
+     carries its own leading and tracking, so `text-display-xl` applies all
+     three at once and the three can never drift apart.
+
+     HARD RULE: the three `display-*` sizes are Bodoni Moda and bottom out at
+     32px, because its hairline serifs collapse below that on low-DPI Android
+     (§1.1). Anything smaller is Inter — hence `lead`, `body`, `caption` and
+     `eyebrow` starting at 20px and below.
+
+     Deferred until the components that need them: `statistic` and `heading`. */
+  --text-display-xl: clamp(3.5rem, 9vw, 10rem); /* 56 → 160px */
+  --text-display-xl--line-height: 0.92;
+  --text-display-xl--letter-spacing: -0.03em;
+
+  --text-display-l: clamp(2.5rem, 6.5vw, 6rem); /* 40 → 96px */
+  --text-display-l--line-height: 0.96;
+  --text-display-l--letter-spacing: -0.025em;
+
+  --text-display-m: clamp(2rem, 4.5vw, 4rem); /* 32 → 64px */
+  --text-display-m--line-height: 1;
+  --text-display-m--letter-spacing: -0.02em;
+
+  --text-lead: clamp(1.25rem, 1.6vw, 1.5rem); /* 20 → 24px */
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.01em;
+
+  --text-body: clamp(1.0625rem, 1.2vw, 1.1875rem); /* 17 → 19px */
+  --text-body--line-height: 1.65;
+
+  --text-caption: clamp(0.8125rem, 1vw, 0.875rem); /* 13 → 14px */
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0.01em;
+
+  --text-eyebrow: clamp(0.6875rem, 0.8vw, 0.75rem); /* 11 → 12px */
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.12em;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* --- Base -----------------------------------------------------------------
+   Paper background and Ink text are the site's default, not a section
+   choice. There is deliberately no prefers-color-scheme response: the site
+   art-directs Paper/Ink per section rather than inverting globally
+   (DESIGN_SYSTEM §3.4). */
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Focus ring, site-wide (DESIGN_SYSTEM §14). 2px Iris at 2px offset, and it
+   is never removed. Declared once here so no component has to remember it —
+   and so no component can quietly opt out. */
+:focus-visible {
+  outline: 2px solid var(--color-iris);
+  outline-offset: 2px;
+}
+
+/* Reduced motion (DESIGN_SYSTEM §12.7).
+   Every animation collapses to its designed end-state rather than being
+   half-disabled — a visitor with reduced motion sees the same composition,
+   just without the transition.
+
+   NOTE for whoever builds ProgressRail: it must opt out of this rule. It is
+   scroll-linked information, not decoration, and must keep updating. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    /* animation-delay must be zeroed too, not just the duration. The hero's
+       entrance staggers its lines with delays of up to 600ms — without this,
+       a reduced-motion visitor would sit looking at an empty hero for that
+       long before it snapped in. Zeroing duration alone does not fix it. */
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* --- The standard entrance (DESIGN_SYSTEM §12.3) --------------------------
+   Ninety per cent of the site's motion is this one thing: opacity 0→1 plus a
+   20px rise, 500ms on the Focus curve.
+
+   The hero is above the fold, so it animates on mount rather than on
+   intersection — there is nothing to wait for. `both` holds the start frame
+   during the stagger delay, so nothing flashes in before its turn.
+
+   Stagger is passed per element as `--rise-delay`, capped at four items
+   (§12.3): beyond that the last item arrives so late it reads as broken. */
+@keyframes diffo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.diffo-rise {
+  animation: diffo-rise 500ms var(--ease-focus) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* --- The Iris (CREATIVE_DIRECTION.md Moment 1) ----------------------------
+   The site opens the way an eye opens: a circular hole widens through an ink
+   veil to reveal the first photograph.
+
+   The veil is a separate overlay rather than a clip-path on the hero itself,
+   and that is a performance decision, not a stylistic one. Clipping the hero
+   would leave the LCP image unpainted until the mask had grown — delaying
+   Largest Contentful Paint by up to 900ms on the one page where the budget is
+   tightest. An overlay lets the photograph paint immediately underneath.
+
+   `--iris-r` has to be registered with @property or it cannot interpolate;
+   an unregistered custom property animates discretely and the veil would
+   jump rather than open. IrisReveal carries a timeout fallback that removes
+   the veil regardless, so an unsupporting browser degrades to a hard cut
+   rather than a permanently black screen. */
+@property --iris-r {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes diffo-iris {
+  from {
+    --iris-r: 0%;
+  }
+  to {
+    /* 150% rather than 100%: the circle is measured against the element box,
+       and it has to clear the corners of a wide viewport, not just the edges. */
+    --iris-r: 150%;
+  }
+}
+
+.diffo-iris-veil {
+  /* No local `--iris-r` declaration: @property above already supplies the 0%
+     initial value, and a normal declaration on the animating element is
+     redundant at best and a cascade hazard at worst. */
+  background-color: var(--color-ink);
+  /* The 1px feather stops the growing edge from aliasing into a hard,
+     visibly stepped circle. */
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent calc(var(--iris-r) - 1px),
+    #000 var(--iris-r)
+  );
+  animation: diffo-iris 900ms var(--ease-focus) both;
 }
