@@ -90,6 +90,29 @@ function HeroMedia({ media, sizes, className }) {
     props: { srcSet: mobileSrcSet, alt: resolvedAlt, ...rest },
   } = getImageProps({ ...common, ...(mobile ?? desktop) });
 
+  /**
+   * `focalPoint`, added after Figure/FullBleedFigure already supported it —
+   * Hero's media renderer was built first and simply never grew the same
+   * capability, which went unnoticed until a real page (Education) needed
+   * to bias the crop away from a source photo's Instagram-app-chrome
+   * artifact at the top of the frame (content/photos.js's `edu-textbooks`
+   * entry).
+   *
+   * KNOWN LIMITATION, stated rather than silently accepted: `<picture>`'s
+   * `<source>` elements only ever affect which *image resource* the single
+   * `<img>` loads — the `<img>`'s own attributes, including this inline
+   * `object-position`, are shared across whichever source wins. If a future
+   * hero supplies genuinely different desktop and mobile photographs that
+   * each need a *different* focal point, one of the two breakpoints will
+   * get the wrong crop bias. Today's two callers don't hit this: the
+   * homepage's desktop/mobile pair need no custom focal point at all, and
+   * Education has no separate mobile image, so `mobile ?? desktop` always
+   * resolves to the one photo either way. Solving the general case would
+   * need per-breakpoint CSS custom properties; not built until a real hero
+   * actually needs two different focal points at once.
+   */
+  const focalPoint = (mobile ?? desktop).focalPoint ?? "center";
+
   return (
     <picture>
       {mobile && <source media="(min-width: 768px)" srcSet={desktopSrcSet} />}
@@ -97,6 +120,7 @@ function HeroMedia({ media, sizes, className }) {
       <img
         {...rest}
         alt={resolvedAlt}
+        style={{ objectPosition: focalPoint }}
         className={cn("h-full w-full object-cover", className)}
       />
     </picture>

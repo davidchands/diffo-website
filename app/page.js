@@ -17,6 +17,7 @@ import { Footer } from "@/components/chrome/Footer";
 import { ProgressRail } from "@/components/chrome/ProgressRail";
 import { getPhoto } from "@/lib/content";
 import { wallPhotos } from "@/content/photos";
+import { site } from "@/content/site";
 
 /**
  * Homepage.
@@ -59,7 +60,11 @@ export default function Home() {
       <Hero
         variant="iris"
         headline={["Chances.", "Choices.", "Changes."]}
-        lead="Different Focus Tanzania. Youth-led, Dar es Salaam."
+        // CORRECTED: was hardcoded as "Different Focus Tanzania" — the
+        // Instagram-bio-derived name this whole project used until DIFFO
+        // ORG PROFILE.docx supplied the organisation's actual name. Read
+        // from content/site.js now so this can't drift out of sync again.
+        lead={`${site.fullName}. Youth-led, Dar es Salaam.`}
         // Measured against this exact photograph: a flat 35% tint left the
         // lead line at 1.88:1 contrast in its brightest areas — a clear AA
         // failure. This bottom gradient was tuned against the real pixels
@@ -114,7 +119,7 @@ export default function Home() {
         <div className="grid lg:grid-cols-12">
           <div className="lg:col-span-6 lg:col-start-2">
             <DisplayLine as="h2" size="m">
-              We don't take the center stage.
+              We don&rsquo;t take the center stage.
             </DisplayLine>
             {/* PLACEHOLDER COPY — indicative, per HOMEPAGE.md §2, pending
                 DIFFO's own review of the voice. */}
@@ -351,7 +356,7 @@ export default function Home() {
           <EmptyState
             message="Nothing scheduled this month."
             actionLabel="Join as a volunteer"
-            actionHref="/join/volunteer"
+            actionHref="/join"
           />
         </div>
       </Section>
@@ -427,7 +432,7 @@ export default function Home() {
             }}
             verb="Give your Saturday."
             body="Turn up, meet the team, and find out where you fit."
-            action={{ label: "Volunteer", href: "/join/volunteer" }}
+            action={{ label: "Volunteer", href: "/join" }}
             buttonVariant="primary"
           />
           <ChoicePanel
@@ -440,7 +445,7 @@ export default function Home() {
             }}
             verb="Fund a specific thing."
             body="Two hundred textbooks funded one delivery. The next one needs the same again."
-            action={{ label: "Give", href: "/join/give" }}
+            action={{ label: "Give", href: "/join" }}
           />
           <ChoicePanel
             media={{
@@ -451,7 +456,7 @@ export default function Home() {
             }}
             verb="Bring your institution."
             body="TAMSA, Rotaract and The Voice already work alongside us."
-            action={{ label: "Partner", href: "/join/partner" }}
+            action={{ label: "Partner", href: "/join" }}
           />
         </div>
       </Section>

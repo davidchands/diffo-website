@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/content/site";
 import { SkipLink } from "@/components/chrome/SkipLink";
 import { Nav } from "@/components/chrome/Nav";
+import { SmoothScroll } from "@/components/chrome/SmoothScroll";
 
 /**
  * Root layout.
@@ -107,8 +108,7 @@ export default function RootLayout({ children }) {
     // NOTE: `data-scroll-behavior="smooth"` is deliberately absent. Next 16
     // no longer overrides scroll-behavior during navigation, and adding that
     // attribute restores the old override — which would fight Lenis for
-    // control of scroll position on route change once smooth scrolling is
-    // wired up (ARCHITECTURE.md §9).
+    // control of scroll position on route change (see SmoothScroll.js).
     <html lang="en" className={`${bodoni.variable} ${inter.variable}`}>
       <body className="min-h-dvh">
         {/* Required, not defensive, for `Reveal` (components/primitives/
@@ -125,31 +125,38 @@ export default function RootLayout({ children }) {
           <style>{`[data-reveal]{opacity:1 !important;transform:none !important;}`}</style>
         </noscript>
 
-        {/* First focusable element in the document, by requirement. */}
-        <SkipLink />
+        {/* Wraps everything, not just `children`: Nav and the SkipLink also
+            need to sit inside Lenis's context for its `root` mode to own the
+            real window scroll from the very first paint — see SmoothScroll.js
+            for why `root` mode (no wrapper div) is required, not a choice, on
+            a page this dependent on `position: fixed` chrome. */}
+        <SmoothScroll>
+          {/* First focusable element in the document, by requirement. */}
+          <SkipLink />
 
-        {/* No props: Nav resolves its own `variant`/`tone` from the current
-            route (hidden-until-scroll + over-media on the homepage,
-            persistent + solid everywhere else) — see the comment in
-            Nav.js. A future route with unusual needs can still override
-            either prop explicitly. */}
-        <Nav />
+          {/* No props: Nav resolves its own `variant`/`tone` from the current
+              route (hidden-until-scroll + over-media on the homepage,
+              persistent + solid everywhere else) — see the comment in
+              Nav.js. A future route with unusual needs can still override
+              either prop explicitly. */}
+          <Nav />
 
-        {/* The SkipLink target.
-            `scroll-mt`, not `pt`. Top padding here would push a full-height
-            hero down by the height of the bar, so a `min-h-dvh` hero would
-            overflow the viewport by exactly 72px and its scroll cue would sit
-            below the fold. Scroll-margin achieves the same thing for the skip
-            link — the target lands clear of the fixed bar — without adding
-            any layout offset.
+          {/* The SkipLink target.
+              `scroll-mt`, not `pt`. Top padding here would push a full-height
+              hero down by the height of the bar, so a `min-h-dvh` hero would
+              overflow the viewport by exactly 72px and its scroll cue would sit
+              below the fold. Scroll-margin achieves the same thing for the skip
+              link — the target lands clear of the fixed bar — without adding
+              any layout offset.
 
-            Full-bleed heroes are designed to run underneath the bar anyway:
-            the `over-media` nav tone sits transparent on top of them. The
-            `split` and `plain` hero variants carry their own top padding,
-            which clears the bar. */}
-        <main id="main-content" className="scroll-mt-16 lg:scroll-mt-[72px]">
-          {children}
-        </main>
+              Full-bleed heroes are designed to run underneath the bar anyway:
+              the `over-media` nav tone sits transparent on top of them. The
+              `split` and `plain` hero variants carry their own top padding,
+              which clears the bar. */}
+          <main id="main-content" className="scroll-mt-16 lg:scroll-mt-[72px]">
+            {children}
+          </main>
+        </SmoothScroll>
       </body>
     </html>
   );

@@ -17,7 +17,7 @@ export function SkipLink() {
   return (
     <a
       href="#main-content"
-      className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:inline-flex focus:h-11 focus:items-center focus:rounded-full focus:bg-iris focus:px-6 focus:text-[16px] focus:font-medium focus:text-paper focus:outline-ink"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:inline-flex focus:h-11 focus:items-center focus:rounded-full focus:bg-iris focus:px-6 focus:text-[16px] focus:font-medium focus:text-paper focus:outline-ink"
     >
       {navLabels.skipToContent}
     </a>

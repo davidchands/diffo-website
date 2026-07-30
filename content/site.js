@@ -14,8 +14,28 @@
 
 export const site = {
   name: "DIFFO",
-  fullName: "Different Focus Tanzania",
+  // CORRECTED: "Different Focus Organization," not "Different Focus
+  // Tanzania" as this codebase used everywhere until now. That earlier name
+  // followed the Instagram bio ("differentfocustanzania" — a handle, not a
+  // legal name) and PROJECT_BRIEF.md's own informal phrasing. DIFFO ORG
+  // PROFILE.docx — the organisation's own official profile document,
+  // supplied specifically to verify and correct exactly this kind of
+  // detail — states the name plainly: "NAME OF ORGANIZATION: Different
+  // Focus Organization." Treated as the more authoritative source and
+  // corrected everywhere it appears (title, meta, footer, this file).
+  fullName: "Different Focus Organization",
   tagline: "Chances, Choices, Changes",
+  /**
+   * Verified facts from DIFFO ORG PROFILE.docx — the organisation's own
+   * document, not inferred from photography or social media. Each of these
+   * was previously an open blocker (CREATIVE_DIRECTION.md §11,
+   * SITEMAP.md §9) and is now real.
+   */
+  founded: "23 March 2019",
+  foundedYear: 2019,
+  orgStatus: "Non-governmental Organization",
+  orgLevel: "Regional",
+  country: "Tanzania",
 };
 
 /**
@@ -80,11 +100,12 @@ export const footerNav = [
   },
   {
     heading: "Take part",
-    links: [
-      { href: "/join/volunteer", label: "Volunteer" },
-      { href: "/join/give", label: "Give" },
-      { href: "/join/partner", label: "Partner" },
-    ],
+    // Was three sub-routes (/join/volunteer, /join/give, /join/partner) —
+    // SITEMAP.md's original router-with-three-doors design. That router is
+    // not what got built: Join now leads to one real application form
+    // (/join), so this points there rather than promising three pages that
+    // do not exist.
+    links: [{ href: "/join", label: "Join" }],
   },
   {
     heading: "Find us",

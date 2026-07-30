@@ -28,6 +28,10 @@
   --color-paper: #faf9f7; /* Warm off-white, chosen to sit with the sunset photography */
   --color-paper-2: #f2f0ec;
   --color-iris: #1a1ae6; /* PROVISIONAL — must be resampled from the vector logo (§16) */
+  /* Functional colour, used inside forms only — DESIGN_SYSTEM.md §3.1: "used
+     only inside forms, for validation errors. It appears nowhere else on the
+     site." Added once the Join form (the site's first form) needed it. */
+  --color-alert: #c0261f;
 
   /* --- Motion (DESIGN_SYSTEM §12.1) ------------------------------------
      One curve for the entire site. Fast departure, long graceful settle.
@@ -66,7 +70,13 @@
      (§1.1). Anything smaller is Inter — hence `lead`, `body`, `caption` and
      `eyebrow` starting at 20px and below.
 
-     Deferred until the components that need them: `statistic` and `heading`. */
+     Deferred until the components that need them: `statistic` and `heading`.
+     `heading` is added below — the pillar and Events pages built after the
+     org profile arrived need a repeated sub-heading style (a program name in
+     a list, for instance) that is smaller than Display M but still clearly a
+     heading, not Body text pretending to be one. `statistic` remains
+     deferred: it has no caller until a verified headline number exists
+     (HOMEPAGE.md §12 is still intentionally unbuilt). */
   --text-display-xl: clamp(3.5rem, 9vw, 10rem); /* 56 → 160px */
   --text-display-xl--line-height: 0.92;
   --text-display-xl--letter-spacing: -0.03em;
@@ -78,6 +88,10 @@
   --text-display-m: clamp(2rem, 4.5vw, 4rem); /* 32 → 64px */
   --text-display-m--line-height: 1;
   --text-display-m--letter-spacing: -0.02em;
+
+  --text-heading: clamp(1.375rem, 1.8vw, 1.75rem); /* 22 → 28px, Inter 600 */
+  --text-heading--line-height: 1.25;
+  --text-heading--letter-spacing: -0.015em;
 
   --text-lead: clamp(1.25rem, 1.6vw, 1.5rem); /* 20 → 24px */
   --text-lead--line-height: 1.45;
