@@ -32,7 +32,7 @@ import { TextLink } from "@/components/primitives/TextLink";
  * keeps its own aspect ratio (no cropping), which is what makes the grid
  * read as a mosaic rather than a uniform tile wall.
  */
-export function Gallery({ photos, viewAllHref = "/wall", viewAllLabel = "See all of it" }) {
+export function Gallery({ photos }) {
   return (
     <div className="relative">
       <div className="columns-2 gap-2 sm:columns-3 lg:columns-4 xl:columns-5">
@@ -83,10 +83,6 @@ export function Gallery({ photos, viewAllHref = "/wall", viewAllLabel = "See all
             )}
           </div>
         ))}
-      </div>
-
-      <div className="mt-8 flex justify-center">
-        <TextLink href={viewAllHref}>{viewAllLabel}</TextLink>
       </div>
     </div>
   );

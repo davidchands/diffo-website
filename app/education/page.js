@@ -97,7 +97,7 @@ export default function EducationPage() {
             </Reveal>
             <Reveal delay={120}>
               <Prose className="mt-6 max-w-none text-ink/72">
-                A Sunday afternoon of Scrabble is still vocabulary practice,
+                A Saturday afternoon of Scrabble is still vocabulary practice,
                 still strategy, still a group of young people choosing to
                 spend an hour thinking hard together, for fun.
               </Prose>

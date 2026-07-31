@@ -52,12 +52,26 @@ export default function LeadershipPage() {
         // this page's own hero meant a visitor clicking through from the
         // homepage saw the exact same frame twice in a row. This page gets
         // its own photo instead.
+        //
+        // FIX (zoom report): volunteer-portrait (1080×1358, a portrait crop)
+        // used to carry this hero. A `full` hero is `min-h-dvh` — full
+        // viewport height at whatever width the screen is — and covering a
+        // wide, short desktop viewport with a narrow, tall source photo
+        // forces object-fit: cover to blow the image up until its width
+        // matches the screen, cropping away more than half its height in
+        // the process. That's what read as "too zoomed in": not a framing
+        // choice, but an aspect-ratio mismatch that gets worse the wider the
+        // screen. discussion-circle is a landscape photo (4320×3276), much
+        // closer to a desktop viewport's own proportions, so covering the
+        // same full-bleed frame needs far less cropping. volunteer-portrait
+        // moves to the section below, where its portrait shape is the right
+        // fit rather than the wrong one.
         media={{
-          alt: getPhoto("volunteer-portrait").alt,
+          alt: getPhoto("discussion-circle").alt,
           desktop: {
-            src: getPhoto("volunteer-portrait").src,
-            width: getPhoto("volunteer-portrait").width,
-            height: getPhoto("volunteer-portrait").height,
+            src: getPhoto("discussion-circle").src,
+            width: getPhoto("discussion-circle").width,
+            height: getPhoto("discussion-circle").height,
           },
         }}
       />
@@ -79,22 +93,44 @@ export default function LeadershipPage() {
       </Section>
 
       {/* What this looks like, a real photograph, honestly captioned.
-          FIX (repeated-image audit): was door-volunteer, which the homepage
-          already uses for its own "Volunteer" door. Swapped to a photo not
-          used prominently anywhere else on the site. */}
-      <Section background="paper-2" rhythm="flush" container="bleed">
-        <Figure
-          src={getPhoto("football-medal").src}
-          alt={getPhoto("football-medal").alt}
-          width={getPhoto("football-medal").width}
-          height={getPhoto("football-medal").height}
-          ratio="16:9"
-          radius={0}
-          focusPull
-          sizes="100vw"
-          caption={<p>{getPhoto("football-medal").caption}</p>}
-          scrim="bottom"
-        />
+          A DIFFO volunteer, boxed rather than full-bleed: a portrait photo
+          reads naturally in a contained column (see the note on the hero
+          above for why it doesn't as an edge-to-edge band). Replaces
+          football-medal, which is a better fit for the Programs it now
+          illustrates nowhere near here. */}
+      <Section background="paper-2" rhythm="standard">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <Reveal>
+              <Eyebrow className="text-ink/65">What this looks like</Eyebrow>
+            </Reveal>
+            <Reveal delay={60}>
+              <DisplayLine as="h2" size="m" className="mt-4 max-w-[18ch]">
+                Real people, not a stock photo.
+              </DisplayLine>
+            </Reveal>
+            <Reveal delay={120}>
+              <Prose className="mt-6 max-w-none text-ink/72">
+                Every DIFFO program is run by young volunteers, not paid
+                staff. {getPhoto("volunteer-portrait").caption}
+              </Prose>
+            </Reveal>
+          </div>
+          <div className="lg:col-span-6">
+            <Reveal delay={80}>
+              <Figure
+                src={getPhoto("volunteer-portrait").src}
+                alt={getPhoto("volunteer-portrait").alt}
+                width={getPhoto("volunteer-portrait").width}
+                height={getPhoto("volunteer-portrait").height}
+                ratio="4:5"
+                focusPull
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                scrim="bottom"
+              />
+            </Reveal>
+          </div>
+        </div>
       </Section>
 
       {/* Programs — real, named, from the org's own profile. */}

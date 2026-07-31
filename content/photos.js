@@ -315,6 +315,84 @@ export const photos = [
     consent: "pending",
     wallEligible: true,
   },
+
+  // --- Added 2026-07-31: DIFFO's next batch of supplied photography. -------
+  {
+    id: "blood-drive-photo-frame",
+    src: "/images/Screenshot_20260731_054726_Instagram.jpg",
+    width: 4316,
+    height: 3468,
+    alt: "A young man holding a printed photo-frame prop reading 'Mimi ni Mchangiaji Damu Huru, Wewe Je?' in front of a TAMSA blood drive banner.",
+    caption: "A donor at the TAMSA blood drive, changia damu okoa maisha.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "football-team-pitch",
+    src: "/images/Screenshot_20260731_054747_Instagram.jpg",
+    width: 1080,
+    height: 1077,
+    alt: "A large group of young people posing together on an indoor five-a-side football pitch after a match, some standing, some seated.",
+    caption: "The team, after a match at Oysterbay Soccer Pitch.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "discussion-circle",
+    src: "/images/Screenshot_20260731_054838_Instagram.jpg",
+    width: 4320,
+    height: 3276,
+    alt: "Young people seated in a large circle of chairs indoors, in conversation, under a banner reading 'Real Life Talk'.",
+    caption: "A Real Life Talk discussion circle.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    // Source graphic's photo layer and text-overlay layer are mirrored
+    // relative to each other (a compositing error in the original supplied
+    // file, not introduced here) — the banner text behind her reads
+    // correctly while "The Inside Story" logo and caption do not, in either
+    // orientation. Kept as supplied rather than "fixed" into a version where
+    // the other layer would just break instead.
+    id: "inside-story-epharma",
+    src: "/images/Screenshot_20260731_055107_Instagram.jpg",
+    width: 1080,
+    height: 1085,
+    alt: "A young woman in a floral headband speaking into a microphone at a podium, an Apps and Girls 'Tech is Female' banner behind her.",
+    caption: "The Inside Story, with the founder of ePharma.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "inside-story-george-claud",
+    src: "/images/Screenshot_20260731_055148_Instagram.jpg",
+    width: 1080,
+    height: 1350,
+    alt: "A young man in a black feather-print sweatshirt, smiling and gesturing, on a promotional poster for The Inside Story featuring George Claud, motivational speaker.",
+    caption: "The Inside Story, with motivational speaker George Claud.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "inside-story-julieth-sewava",
+    src: "/images/Screenshot_20260731_055204_Instagram.jpg",
+    width: 1080,
+    height: 1085,
+    alt: "A portrait of a young woman with braided hair, smiling, on a promotional poster for The Inside Story featuring Julieth Sewava.",
+    caption: "The Inside Story, with Julieth Sewava.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "inside-story-rsp-outreach",
+    src: "/images/Screenshot_20260731_055258_Instagram.jpg",
+    width: 1080,
+    height: 1358,
+    alt: "Children in red 'BeLove' charity T-shirts posing outdoors with young volunteers under a tree, part of a community outreach day.",
+    caption: "The Inside Story: a Royal Service for the People outreach day.",
+    consent: "pending",
+    wallEligible: true,
+  },
 ];
 
 /** Every photograph currently eligible for the Wall — today, all of them. */

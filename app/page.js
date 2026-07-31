@@ -204,7 +204,7 @@ export default function Home() {
             </DisplayLine>
             <Prose className="mt-6 max-w-none text-ink/72">
               A paint night on the beach. A blood drive in a tent. A
-              tournament under floodlights. A game of Scrabble on a Sunday.
+              tournament under floodlights. A game of Scrabble on a Saturday.
             </Prose>
             {/* /65, not /52: Ink-52-on-Paper measures 3.93:1, which fails AA
                 for caption-sized text (needs 4.5:1) — computed, not
