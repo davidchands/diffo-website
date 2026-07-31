@@ -42,7 +42,7 @@ export const mission = [
 ];
 
 export const history =
-  "Different Focus Organization was established in 2019. It has been expanding progressively over the last years, associating closely with youths courageous enough to pursue their visions — music artists, computer programmers, and founders of movement organizations — creating room to motivate younger individuals to engage in life-changing journeys.";
+  "Different Focus Organization was established in 2019. It has been expanding progressively over the last years, associating closely with youths courageous enough to pursue their visions (music artists, computer programmers, and founders of movement organizations), creating room to motivate younger individuals to engage in life-changing journeys.";
 
 export const values = {
   practiced: ["Participation", "Solidarity", "Creativity", "Honesty and Respect", "Transparency and Accountability"],
@@ -75,7 +75,7 @@ export const focusAreas = [
   {
     name: "Social cause",
     description:
-      "Aiding those in special groups, children and women — including support to orphanages through food, clothing and stationery.",
+      "Aiding those in special groups, children and women, including support to orphanages through food, clothing and stationery.",
   },
 ];
 
@@ -93,6 +93,9 @@ export const chairperson = {
   role: "Chairperson",
   qualification: "BSc. Chemical and Processing Engineering",
 };
+
+/** Named leadership, as stated in the document. Used on /impact's "Verified" register, not /leadership: that page is about the pillar, not the org chart. */
+export const leadershipTeam = [founder, chairperson];
 
 /**
  * The one verified, citable achievement the document contains — real,

@@ -22,7 +22,7 @@ import { site } from "@/content/site";
  * (`--font-display: var(--font-bodoni), Georgia, serif`).
  */
 
-export const alt = `${site.name} — ${site.fullName}`;
+export const alt = `${site.name} | ${site.fullName}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

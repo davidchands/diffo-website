@@ -57,10 +57,10 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${site.name} — ${site.fullName}`,
-    // Applies to every future page's own `title` (e.g. "Leadership — DIFFO")
+    default: `${site.name} | ${site.fullName}`,
+    // Applies to every future page's own `title` (e.g. "Leadership | DIFFO")
     // once more routes exist; harmless now, with exactly one route.
-    template: `%s — ${site.name}`,
+    template: `%s | ${site.name}`,
   },
   description: site.tagline,
   /**
@@ -72,7 +72,7 @@ export const metadata = {
    * so it picks up app/opengraph-image.js automatically.
    */
   openGraph: {
-    title: `${site.name} — ${site.fullName}`,
+    title: `${site.name} | ${site.fullName}`,
     description: site.tagline,
     url: "/",
     siteName: site.name,
@@ -81,7 +81,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.fullName}`,
+    title: `${site.name} | ${site.fullName}`,
     description: site.tagline,
   },
   // Explicit rather than assumed: this is a real site meant to be indexed,

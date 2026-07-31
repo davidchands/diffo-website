@@ -87,7 +87,7 @@ function HeroMedia({ media, sizes, className }) {
   // cannot see inside a spread — and silencing that rule on every hero image
   // is exactly how a missing alt eventually ships.
   const {
-    props: { srcSet: mobileSrcSet, alt: resolvedAlt, ...rest },
+    props: { srcSet: mobileSrcSet, alt: resolvedAlt, focalPoint: _focalPoint, ...rest },
   } = getImageProps({ ...common, ...(mobile ?? desktop) });
 
   /**

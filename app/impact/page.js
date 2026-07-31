@@ -7,7 +7,14 @@ import { DisplayLine } from "@/components/primitives/DisplayLine";
 import { Prose } from "@/components/primitives/Prose";
 import { Reveal } from "@/components/primitives/Reveal";
 import { site } from "@/content/site";
-import { vision, mission, achievement, focusAreas, sdgFocus } from "@/content/organization";
+import {
+  vision,
+  mission,
+  achievement,
+  focusAreas,
+  sdgFocus,
+  leadershipTeam,
+} from "@/content/organization";
 
 /**
  * /impact — DESIGN_SYSTEM.md's "Tech Specs" tier: dense, plain, almost ugly
@@ -135,6 +142,31 @@ export default function ImpactPage() {
             {sdgFocus}
           </p>
         </Reveal>
+      </Section>
+
+      {/* Who leads it, by name. The one piece of verified content from the
+          org profile with no other placement on the site: not the
+          Leadership pillar page, which is about the program, not the org
+          chart. Stated plainly, like everything else on this page. */}
+      <Section background="paper" rhythm="standard">
+        <Reveal>
+          <Eyebrow className="text-ink/65">Who leads it</Eyebrow>
+        </Reveal>
+        <div className="mt-8 grid gap-8 sm:grid-cols-2 max-w-[640px]">
+          {leadershipTeam.map((person, index) => (
+            <Reveal as="div" key={person.name} delay={index * 60}>
+              <p className="font-sans text-heading font-semibold text-ink">
+                {person.name}
+              </p>
+              <p className="mt-1 text-body text-ink/65">{person.role}</p>
+              {person.qualification && (
+                <p className="mt-1 text-caption text-ink/65">
+                  {person.qualification}
+                </p>
+              )}
+            </Reveal>
+          ))}
+        </div>
       </Section>
 
       <PillarHandoff next={{ href: "/leadership", label: "Leadership" }} />

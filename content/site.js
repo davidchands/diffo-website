@@ -71,7 +71,7 @@ export const navLabels = {
   // navigation landmark, and two landmarks sharing a name is a duplicate
   // for anyone navigating by landmark.
   menu: "Menu",
-  home: "DIFFO — home",
+  home: "DIFFO home",
   openMenu: "Open menu",
   closeMenu: "Close menu",
   skipToContent: "Skip to content",

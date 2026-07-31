@@ -3,6 +3,7 @@ import { Section } from "@/components/layout/Section";
 import { Figure } from "@/components/media/Figure";
 import { PillarHandoff } from "@/components/blocks/PillarHandoff";
 import { ProgramList } from "@/components/collections/ProgramList";
+import { Faq } from "@/components/collections/Faq";
 import { Eyebrow } from "@/components/primitives/Eyebrow";
 import { DisplayLine } from "@/components/primitives/DisplayLine";
 import { Prose } from "@/components/primitives/Prose";
@@ -27,7 +28,7 @@ import { site } from "@/content/site";
 export const metadata = {
   title: "Leadership",
   description:
-    "Fostering the spirit of enthusiasm among youth through proper leadership skills — mentorship, youth recognition, and the belief that young people are the source of positive change.",
+    "Fostering the spirit of enthusiasm among youth through proper leadership skills: mentorship, youth recognition, and the belief that young people are the source of positive change.",
 };
 
 export default function LeadershipPage() {
@@ -45,12 +46,18 @@ export default function LeadershipPage() {
             See how
           </TextLink>
         }
+        // FIX (repeated-image audit): the homepage's own Leadership section
+        // already uses leadership-handshake as its anchor photo for this
+        // pillar (HOMEPAGE.md §7's specified image). Reusing it again as
+        // this page's own hero meant a visitor clicking through from the
+        // homepage saw the exact same frame twice in a row. This page gets
+        // its own photo instead.
         media={{
-          alt: getPhoto("leadership-handshake").alt,
+          alt: getPhoto("volunteer-portrait").alt,
           desktop: {
-            src: getPhoto("leadership-handshake").src,
-            width: getPhoto("leadership-handshake").width,
-            height: getPhoto("leadership-handshake").height,
+            src: getPhoto("volunteer-portrait").src,
+            width: getPhoto("volunteer-portrait").width,
+            height: getPhoto("volunteer-portrait").height,
           },
         }}
       />
@@ -71,18 +78,21 @@ export default function LeadershipPage() {
         </Reveal>
       </Section>
 
-      {/* What this looks like — a real photograph, honestly captioned. */}
+      {/* What this looks like, a real photograph, honestly captioned.
+          FIX (repeated-image audit): was door-volunteer, which the homepage
+          already uses for its own "Volunteer" door. Swapped to a photo not
+          used prominently anywhere else on the site. */}
       <Section background="paper-2" rhythm="flush" container="bleed">
         <Figure
-          src={getPhoto("door-volunteer").src}
-          alt={getPhoto("door-volunteer").alt}
-          width={getPhoto("door-volunteer").width}
-          height={getPhoto("door-volunteer").height}
+          src={getPhoto("football-medal").src}
+          alt={getPhoto("football-medal").alt}
+          width={getPhoto("football-medal").width}
+          height={getPhoto("football-medal").height}
           ratio="16:9"
           radius={0}
           focusPull
           sizes="100vw"
-          caption={<p>{getPhoto("door-volunteer").caption}</p>}
+          caption={<p>{getPhoto("football-medal").caption}</p>}
           scrim="bottom"
         />
       </Section>
@@ -143,6 +153,30 @@ export default function LeadershipPage() {
             </ul>
           </Reveal>
         </div>
+      </Section>
+
+      {/* FAQ, honest answers only, matching the pattern on /education and
+          /events for consistency across pillar pages. */}
+      <Section background="paper" rhythm="standard">
+        <Reveal>
+          <Eyebrow className="text-ink/65">Questions</Eyebrow>
+        </Reveal>
+        <Faq
+          items={[
+            {
+              q: "Do I need experience to take part?",
+              a: "No. The Inside Story and Let's Talk Show are both built around real young people telling real stories, not credentialed speakers.",
+            },
+            {
+              q: "Is this only for people who want to speak publicly?",
+              a: "No. Most of what happens here is behind the scenes: research, outreach, setup. Not everyone needs to be on a mic.",
+            },
+            {
+              q: "How do I get involved?",
+              a: "Through the Join form. Tell us which of these two programs interests you and we'll follow up on WhatsApp.",
+            },
+          ]}
+        />
       </Section>
 
       <PillarHandoff next={{ href: "/education", label: "Education" }} />

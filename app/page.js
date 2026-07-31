@@ -435,13 +435,20 @@ export default function Home() {
             action={{ label: "Volunteer", href: "/join" }}
             buttonVariant="primary"
           />
+          {/* FIX (repeated-image audit): this used to reuse the exact same
+              crop of edu-textbooks as the Education section above, two
+              screens up the same page. `edu-textbook-boxes-detail` is a
+              genuinely different crop of the same delivery (the boxes
+              themselves, hand-cropped from the same source frame), not a
+              swap to an unrelated photo — the copy here is specifically
+              about funding these textbooks, so the photo still needs to be
+              them. */}
           <ChoicePanel
             media={{
-              src: getPhoto("edu-textbooks").src,
-              alt: "Stacked DIFFO-labelled textbook boxes, delivered to Bethsaida Orphans' Girls Secondary School.",
-              width: getPhoto("edu-textbooks").width,
-              height: getPhoto("edu-textbooks").height,
-              focalPoint: getPhoto("edu-textbooks").focalPoint,
+              src: getPhoto("edu-textbook-boxes-detail").src,
+              alt: getPhoto("edu-textbook-boxes-detail").alt,
+              width: getPhoto("edu-textbook-boxes-detail").width,
+              height: getPhoto("edu-textbook-boxes-detail").height,
             }}
             verb="Fund a specific thing."
             body="Two hundred textbooks funded one delivery. The next one needs the same again."

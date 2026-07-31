@@ -76,7 +76,7 @@ function validate(values) {
   }
 
   if (!values.motivation.trim()) {
-    errors.motivation = "A line or two is enough — just tell us why.";
+    errors.motivation = "A line or two is enough, just tell us why.";
   }
 
   if (values.interests.length === 0) {
@@ -169,7 +169,7 @@ export function JoinForm() {
           >
             Instagram
           </TextLink>{" "}
-          instead — it&rsquo;s the fastest way to reach a real person.
+          instead, it&rsquo;s the fastest way to reach a real person.
         </p>
       </div>
     );
@@ -310,7 +310,7 @@ export function JoinForm() {
         <Field
           id="skills"
           label="Any skills you'd bring?"
-          hint="Marketing, design, logistics, legal, photography — whatever it is."
+          hint="Marketing, design, logistics, legal, photography: whatever it is."
           value={values.skills}
           onChange={(e) => setField("skills", e.target.value)}
         />

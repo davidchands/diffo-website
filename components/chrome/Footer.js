@@ -81,7 +81,7 @@ export function Footer({ variant = "full" }) {
           iris as its final O, which is the entire point of the gesture.
           `aria-hidden`: the wordmark is decorative repetition here, not new
           information — the site's name is already the page `<title>` and
-          appears in the Nav's "DIFFO — home" link. */}
+          appears in the Nav's "DIFFO home" link. */}
       <p
         aria-hidden="true"
         className="mt-16 leading-[0.8] font-display text-[22vw] tracking-[-0.04em] text-paper select-none md:mt-24"

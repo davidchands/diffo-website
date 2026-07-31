@@ -43,7 +43,7 @@ export const photos = [
     width: 4320,
     height: 3280,
     alt: "Young people painting at wooden easels on a beach at dusk in Dar es Salaam, the Indian Ocean and cargo ships behind them.",
-    caption: "Coco Beach paint night — the whole group at their easels.",
+    caption: "Coco Beach paint night, the whole group at their easels.",
     consent: "pending",
     wallEligible: true,
   },
@@ -103,11 +103,11 @@ export const photos = [
     width: 1080,
     height: 1242,
     alt: "Thirty girls in blue school uniforms at Bethsaida Orphans' Girls Secondary School holding new Physics and Chemistry textbooks, stacked DIFFO-labelled boxes at their feet.",
-    caption: "Textbooks delivered to Bethsaida Orphans' Girls Secondary School — #KitabuNaMimi.",
+    caption: "Textbooks delivered to Bethsaida Orphans' Girls Secondary School (#KitabuNaMimi).",
     consent: "pending",
     wallEligible: true,
     // This source file is an Instagram screenshot carrying the app's own
-    // header bar across roughly the top tenth of the frame — exactly the
+    // header bar across roughly the top tenth of the frame, exactly the
     // defect ARCHITECTURE.md §10 and CREATIVE_DIRECTION.md §11 flag as
     // unusable at full-bleed. It is used here anyway, contained (not
     // full-bleed) and cropped low, because it is the only visual evidence
@@ -119,12 +119,30 @@ export const photos = [
     focalPoint: "center 85%",
   },
   {
+    // A separate, tighter crop of the same delivery, not a duplicate
+    // placement of `edu-textbooks` — this is what genuinely fixes the
+    // repeated-image audit finding for the "Give" door on the homepage,
+    // rather than swapping in an unrelated photo just to avoid repetition:
+    // the Give door's copy is specifically about funding these textbooks,
+    // so the photo should still be these textbooks, just not the identical
+    // wide shot shown two sections earlier. Cropped by hand from the same
+    // source frame to foreground the stacked, labelled boxes themselves.
+    id: "edu-textbook-boxes-detail",
+    src: "/images/edu-textbook-boxes-detail.jpg",
+    width: 420,
+    height: 500,
+    alt: "A close view of stacked, DIFFO-labelled cardboard boxes of textbooks on a school stage, with students holding Physics and Biology textbooks behind them.",
+    caption: "Two hundred textbooks, boxed and ready.",
+    consent: "pending",
+    wallEligible: false,
+  },
+  {
     id: "health-donor",
     src: "/images/Screenshot_20260729_044847_Instagram.jpg",
     width: 4320,
     height: 3488,
     alt: "A young man reclining in a donation chair, grinning as he holds up the bag of blood he has just given.",
-    caption: "A donor holds up the blood he has just given — Heroes Among Us blood drive.",
+    caption: "A donor holds up the blood he has just given, Heroes Among Us blood drive.",
     consent: "pending",
     wallEligible: true,
   },
@@ -197,7 +215,7 @@ export const photos = [
     width: 4320,
     height: 2916,
     alt: "A volunteer registers a donor at an outdoor blood drive table.",
-    caption: "Heroes Among Us blood drive — registration.",
+    caption: "Heroes Among Us blood drive: registration.",
     consent: "pending",
     wallEligible: true,
   },
@@ -207,7 +225,7 @@ export const photos = [
     width: 4320,
     height: 2932,
     alt: "A volunteer checks a donor's blood pressure before donation.",
-    caption: "Heroes Among Us blood drive — a check-up before donating.",
+    caption: "Heroes Among Us blood drive: a check-up before donating.",
     consent: "pending",
     wallEligible: true,
   },
@@ -217,7 +235,7 @@ export const photos = [
     width: 1080,
     height: 1368,
     alt: "A young woman smiling, holding a finished canvas of an orange sunset with silhouetted palm trees and a boat.",
-    caption: "Paint night — a finished canvas.",
+    caption: "Paint night, a finished canvas.",
     consent: "pending",
     wallEligible: true,
   },
@@ -227,7 +245,7 @@ export const photos = [
     width: 1080,
     height: 1350,
     alt: "A young man at night, blue light across his face, holding a finished canvas of a cliff and sea.",
-    caption: "Paint night — a finished canvas, after dark.",
+    caption: "Paint night, a finished canvas, after dark.",
     consent: "pending",
     wallEligible: true,
     // The photograph HOMEPAGE.md §14 (The Voice) reserves for the page's
@@ -243,7 +261,7 @@ export const photos = [
     width: 1080,
     height: 1350,
     alt: "A young woman smiling over her shoulder, holding a finished canvas of a purple and blue night sky over water.",
-    caption: "Paint night — a finished canvas, wooden dock.",
+    caption: "Paint night, a finished canvas, wooden dock.",
     consent: "pending",
     wallEligible: true,
   },
@@ -253,7 +271,7 @@ export const photos = [
     width: 1080,
     height: 1277,
     alt: "A man in a pink shirt smiling, holding up a finished canvas painted with a tree in gold, red and blue.",
-    caption: "Paint night — a finished canvas.",
+    caption: "Paint night, a finished canvas.",
     consent: "pending",
     wallEligible: true,
   },
@@ -272,8 +290,8 @@ export const photos = [
     src: "/images/Screenshot_20260729_044803_Instagram.jpg",
     width: 1080,
     height: 879,
-    alt: "A young woman smiling behind a red printed photo frame reading 'Changia Damu Okoa Maisha' — give blood, save a life.",
-    caption: "Changia damu, okoa maisha — give blood, save a life.",
+    alt: "A young woman smiling behind a red printed photo frame reading 'Changia Damu Okoa Maisha' (give blood, save a life).",
+    caption: "Changia damu, okoa maisha: give blood, save a life.",
     consent: "pending",
     wallEligible: true,
   },

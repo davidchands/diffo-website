@@ -25,7 +25,7 @@ export const programs = [
     name: "Kitabu na Mimi",
     pillar: "education",
     description:
-      "Promoting quality education by getting real textbooks into students' hands — including a full delivery of Physics and Chemistry textbooks to Bethsaida Orphans' Girls Secondary School.",
+      "Promoting quality education by getting real textbooks into students' hands, including a full delivery of Physics and Chemistry textbooks to Bethsaida Orphans' Girls Secondary School.",
     photoId: "edu-textbooks",
   },
   {
@@ -33,7 +33,7 @@ export const programs = [
     name: "Blood Donation",
     pillar: "health",
     description:
-      "Community blood drives run alongside the Tanzania Medical Students' Association, Rotaract and The Voice — registration, screening, and donation in one afternoon.",
+      "Community blood drives run alongside the Tanzania Medical Students' Association, Rotaract and The Voice: registration, screening, and donation in one afternoon.",
     photoId: "health-donor",
   },
   {
@@ -41,28 +41,28 @@ export const programs = [
     name: "Mental Health Awareness Program",
     pillar: "health",
     description:
-      "Campaigning and interacting with experts and youth through interviews and talks — creating a window that has made it easier for young people to share the challenges they face around mental health.",
+      "Campaigning and interacting with experts and youth through interviews and talks, creating a window that has made it easier for young people to share the challenges they face around mental health.",
   },
   {
     id: "mwanachuo-series",
     name: "Mwanachuo Series",
     pillar: "health",
     description:
-      "Reminding and educating youth about HIV/AIDS and other STIs — reproductive health information aimed squarely at the age group most affected.",
+      "Reminding and educating youth about HIV/AIDS and other STIs. Reproductive health information aimed squarely at the age group most affected.",
   },
   {
     id: "the-inside-story",
     name: "The Inside Story",
     pillar: "leadership",
     description:
-      "A platform recognising young people and their talents — musicians, programmers, founders of their own movements — and the journeys that got them there.",
+      "A platform recognising young people and their talents (musicians, programmers, founders of their own movements) and the journeys that got them there.",
   },
   {
     id: "lets-talk-show",
     name: "Let's Talk Show",
     pillar: "leadership",
     description:
-      "Podcasts and live talks that have opened space for youth voices — recognising talent and giving young people room to be heard, on their own terms.",
+      "Podcasts and live talks that have opened space for youth voices, recognising talent and giving young people room to be heard, on their own terms.",
   },
 ];
 
