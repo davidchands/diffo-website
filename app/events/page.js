@@ -108,7 +108,7 @@ export default function EventsPage() {
             },
             {
               q: "Is there a cost to attend?",
-              a: "No program on this page charges attendees. Some, like the blood drive, ask nothing of you but time and a healthy arm.",
+              a: "Some programs are completely free to attend, while others may have a small participation fee. When a fee applies, it helps us sustain the program and support other community initiatives, such as Kitabu na Mimi and similar projects. Any applicable costs will always be clearly listed on the event page.",
             },
             {
               q: "Can my school or group host one of these?",
