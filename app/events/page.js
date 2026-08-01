@@ -112,7 +112,7 @@ export default function EventsPage() {
             },
             {
               q: "Can my school or group host one of these?",
-              a: "Yes. Tell us about it through the Join form; Kitabu na Mimi and the Mwanachuo Series are both built to travel.",
+              a: "Yes. Tell us about it through the Join form. Kitabu na Mimi and the Mwanachuo Series are both built to travel.",
             },
           ]}
         />
