@@ -104,7 +104,7 @@ export default function EventsPage() {
           items={[
             {
               q: "Do I need to book ahead?",
-              a: "For most gatherings, no. Join the WhatsAp group through the Join form and you'll hear about the next one as soon as it's set.",
+              a: "For most gatherings, no. Join the WhatsApp group through the Join form and you'll hear about the next one as soon as it's set.",
             },
             {
               q: "Is there a cost to attend?",
