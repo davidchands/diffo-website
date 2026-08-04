@@ -89,9 +89,9 @@ export const founder = {
 };
 
 export const chairperson = {
-  name: "Evans Phillip William",
+  name: "Sami Edward Ikongo",
   role: "Chairperson",
-  qualification: "BSc. Chemical and Processing Engineering",
+  qualification: "BSc. Medicine",
 };
 
 /** Named leadership, as stated in the document. Used on /impact's "Verified" register, not /leadership: that page is about the pillar, not the org chart. */
