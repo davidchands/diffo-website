@@ -89,13 +89,18 @@ export const founder = {
 };
 
 export const chairperson = {
-  name: "Sami Edward Ikongo",
-  role: "Chairperson",
-  qualification: "BSc. Medicine",
+  name: "Evans Phillip William",
+  role: "Former Chairperson (2019-2025)",
+  qualification: "BSc. Chemical and Processing Engineering",
 };
 
+export const newChairperson = {
+  name: "Sami Edward Ikongo",
+  role: "Chairperson (2025-present)",
+  qualification: "BSc. Medicine",
+};
 /** Named leadership, as stated in the document. Used on /impact's "Verified" register, not /leadership: that page is about the pillar, not the org chart. */
-export const leadershipTeam = [founder, chairperson];
+export const leadershipTeam = [founder, chairperson, newChairperson];
 
 /**
  * The one verified, citable achievement the document contains — real,
