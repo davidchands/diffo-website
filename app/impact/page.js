@@ -152,7 +152,7 @@ export default function ImpactPage() {
         <Reveal>
           <Eyebrow className="text-ink/65">Who leads it</Eyebrow>
         </Reveal>
-        <div className="mt-8 grid gap-8 sm:grid-cols-3 max-w-[640px]">
+        <div className="mt-8 grid gap-10 sm:grid-cols-3 ">
           {leadershipTeam.map((person, index) => (
             <Reveal as="div" key={person.name} delay={index * 60}>
               <p className="font-sans text-heading font-semibold text-ink">
