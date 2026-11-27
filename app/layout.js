@@ -1,10 +1,11 @@
-import { Bodoni_Moda, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 import "./globals.css";
 import { site } from "@/content/site";
 import { SkipLink } from "@/components/chrome/SkipLink";
 import { Nav } from "@/components/chrome/Nav";
 import { SmoothScroll } from "@/components/chrome/SmoothScroll";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 
 /**
  * Root layout.
@@ -30,14 +31,14 @@ import { SmoothScroll } from "@/components/chrome/SmoothScroll";
  * Both are variable fonts, so no `weight` is declared. Bodoni Moda is used
  * only at 32px and above (§1.1); Inter carries everything below it.
  */
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
+// REDESIGN (type): one family for the whole site — Plus Jakarta Sans, a
+// clean, modern geometric sans with a warm, open feel. Display lines use
+// it at weight 600 with tight tracking; body copy at 400. Replaces the
+// Bodoni Moda + Inter pairing, which read as too formal for a youth
+// movement. Italic is loaded for emphasised words in headlines.
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  style: ["normal", "italic"],
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -109,7 +110,7 @@ export default function RootLayout({ children }) {
     // no longer overrides scroll-behavior during navigation, and adding that
     // attribute restores the old override — which would fight Lenis for
     // control of scroll position on route change (see SmoothScroll.js).
-    <html lang="en" className={`${bodoni.variable} ${inter.variable}`}>
+    <html lang="en" className={jakarta.variable}>
       <body className="min-h-dvh">
         {/* Required, not defensive, for `Reveal` (components/primitives/
             Reveal.js): it is a Client Component, so Next still renders it to
@@ -131,6 +132,7 @@ export default function RootLayout({ children }) {
             for why `root` mode (no wrapper div) is required, not a choice, on
             a page this dependent on `position: fixed` chrome. */}
         <SmoothScroll>
+         <MotionProvider>
           {/* First focusable element in the document, by requirement. */}
           <SkipLink />
 
@@ -156,6 +158,7 @@ export default function RootLayout({ children }) {
           <main id="main-content" className="scroll-mt-16 lg:scroll-mt-[72px]">
             {children}
           </main>
+         </MotionProvider>
         </SmoothScroll>
       </body>
     </html>

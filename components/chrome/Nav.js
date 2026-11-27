@@ -7,10 +7,11 @@ import { Menu } from "lucide-react";
 
 import { cn } from "@/lib/cn";
 import { navAction, navLabels, navLinks, site } from "@/content/site";
-import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/primitives/Button";
 import { IconButton } from "@/components/primitives/IconButton";
 import { MobileMenu } from "./MobileMenu";
+import { Wordmark } from "@/components/motion/EyeMark";
+import { Magnetic } from "@/components/motion/Magnetic";
 
 /**
  * Nav — the primary navigation bar.
@@ -45,7 +46,10 @@ export function Nav({ variant, tone }) {
    * override either value explicitly if a future route needs to.
    */
   const isHomepage = pathname === "/";
-  const resolvedVariant = variant ?? (isHomepage ? "hidden-until-scroll" : "persistent");
+  // REDESIGN: the homepage hero now carries its own calls to action and the
+  // bar floats as a glass pill, so it is present from the first frame on
+  // every route rather than hidden until the hero has been scrolled past.
+  const resolvedVariant = variant ?? "persistent";
   const resolvedTone = tone ?? (isHomepage ? "over-media" : "solid");
 
   const [open, setOpen] = useState(false);
@@ -166,104 +170,84 @@ export function Nav({ variant, tone }) {
       </div>
 
       <header
-        // A landmark, so assistive technology can jump straight here.
         className={cn(
-          "fixed inset-x-0 top-0 z-50",
-          // Fade only. The bar never shrinks, collapses, or hides on
-          // scroll-down: hide-on-scroll is a mobile app pattern that reads
-          // as fidgety on an editorial site and costs the visitor their
-          // orientation (COMPONENTS.md §3).
-          "transition-[opacity,background-color,border-color] duration-[400ms] ease-focus",
+          "fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4",
+          "transition-opacity duration-[400ms] ease-focus",
           visible ? "opacity-100" : "opacity-0",
-          solid
-            ? // shadow-hairline: 1px Ink at 8%. The hairline is DIFFO's only
-              // separator — never a drop shadow (DESIGN_SYSTEM.md §7).
-              "border-b border-ink/8 bg-paper text-ink"
-            : "border-b border-transparent bg-transparent text-paper",
         )}
-        // `inert` removes the hidden bar from the tab order AND the
-        // accessibility tree, so a keyboard user on the homepage cannot tab
-        // into an invisible navigation bar. React 19 supports it natively.
+        // `inert` removes a hidden bar from the tab order AND the
+        // accessibility tree. React 19 supports it natively.
         inert={!visible}
       >
-        <Container>
-          <nav
-            aria-label={navLabels.primary}
-            className="flex h-16 items-center justify-between gap-6 lg:h-[72px]"
+        {/* REDESIGN: a floating glass pill rather than a full-width bar.
+            Transparent with Paper text over the homepage photograph; once
+            scrolled it frosts — translucent Paper with a backdrop blur and
+            a hairline — so the page keeps moving visibly behind it. */}
+        <nav
+          aria-label={navLabels.primary}
+          className={cn(
+            "mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-6 rounded-full pr-2 pl-5 md:h-16 md:pl-7",
+            "transition-[background-color,border-color,box-shadow,color,backdrop-filter] duration-[500ms] ease-focus",
+            solid
+              ? "border border-ink/8 bg-paper/85 text-ink shadow-[0_8px_32px_-12px_rgba(10,10,11,0.18)] backdrop-blur-xl backdrop-saturate-150"
+              : "border border-paper/0 bg-transparent text-paper",
+          )}
+        >
+          <Link
+            href="/"
+            aria-label={navLabels.home}
+            className="text-[30px] tracking-[-0.02em] transition-opacity duration-[150ms] ease-focus hover:opacity-80 md:text-[32px]"
           >
-            {/* --- Wordmark ------------------------------------------------
-                PLACEHOLDER. The real mark is the logo SVG, with the eye as
-                its final O — blocked on the vector asset (public/logo/
-                currently holds a screenshot).
+            <Wordmark tone={solid ? "ink" : "paper"} />
+          </Link>
 
-                Set at exactly 32px because DESIGN_SYSTEM.md §1.1 forbids
-                Bodoni Moda below that size: its hairline serifs collapse on
-                low-DPI Android screens. 32px is the floor, not a preference. */}
-            <Link
-              href="/"
-              aria-label={navLabels.home}
-              className="font-display text-[32px] leading-none tracking-[-0.02em] transition-opacity duration-[150ms] ease-focus hover:opacity-72"
-            >
-              {site.name}
-            </Link>
+          <ul className="hidden items-center gap-1 lg:flex">
+            {navLinks.map((link) => {
+              // Nested routes mark their parent active.
+              const current =
+                pathname === link.href || pathname.startsWith(`${link.href}/`);
 
-            {/* --- Destinations (desktop) ---------------------------------
-                Below lg these collapse into MobileMenu. */}
-            <ul className="hidden items-center gap-8 lg:flex">
-              {navLinks.map((link) => {
-                // Nested routes mark their parent active — /events/[slug]
-                // keeps "Events" current.
-                const current =
-                  pathname === link.href ||
-                  pathname.startsWith(`${link.href}/`);
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={current ? "page" : undefined}
+                    className={cn(
+                      "group relative block rounded-full px-4 py-2 text-[15px] font-medium transition-[opacity,background-color] duration-[200ms] ease-focus",
+                      current
+                        ? solid
+                          ? "bg-ink/6 opacity-100"
+                          : "bg-paper/14 opacity-100"
+                        : solid
+                          ? "opacity-72 hover:bg-ink/5 hover:opacity-100"
+                          : "opacity-80 hover:bg-paper/10 hover:opacity-100",
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-                return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      // Marked, not merely coloured. Colour alone is
-                      // invisible to a screen reader and to anyone who
-                      // cannot distinguish the two opacities.
-                      aria-current={current ? "page" : undefined}
-                      className={cn(
-                        "text-[15px] font-medium transition-opacity duration-[150ms] ease-focus",
-                        // The current page is indicated with weight and an
-                        // underline rather than Iris blue: the Join button
-                        // is the one blue element in the bar, and a second
-                        // would spend the accent (DESIGN_SYSTEM.md §3.2).
-                        current
-                          ? "underline decoration-current decoration-1 underline-offset-[6px] opacity-100"
-                          : "opacity-72 hover:opacity-100",
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <div className="flex items-center gap-1">
-              {/* The single call to action, visible at every breakpoint —
-                  the one permitted always-on CTA, because on a phone the
-                  footer is a long way away and one blue word is not a
-                  solicitation bar. */}
+          <div className="flex items-center gap-1">
+            <Magnetic strength={0.25}>
               <Button href={navAction.href} variant="primary" size="md">
                 {navAction.label}
               </Button>
+            </Magnetic>
 
-              <IconButton
-                ref={triggerRef}
-                as={Menu}
-                label={navLabels.openMenu}
-                onClick={() => setOpen(true)}
-                aria-expanded={open}
-                aria-controls="mobile-menu"
-                className="lg:hidden"
-              />
-            </div>
-          </nav>
-        </Container>
+            <IconButton
+              ref={triggerRef}
+              as={Menu}
+              label={navLabels.openMenu}
+              onClick={() => setOpen(true)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className="lg:hidden"
+            />
+          </div>
+        </nav>
       </header>
 
       <MobileMenu id="mobile-menu" open={open} onClose={closeMenu} />

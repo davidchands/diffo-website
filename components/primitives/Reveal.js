@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 
 /**
  * Reveal — the scroll-triggered half of the standard entrance.
@@ -61,11 +62,14 @@ export function Reveal({
   // `window`/`matchMedia` do not exist; the server (and a no-JS client)
   // therefore starts hidden, which is exactly the case the <noscript> rule
   // in app/layout.js corrects.
-  const [visible, setVisible] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  // REDESIGN FIX: reduced motion was resolved in a lazy useState
+  // initialiser, which differs between server (false) and the first client
+  // render (true) and threw a hydration error for reduced-motion visitors.
+  // Resolved through useSyncExternalStore instead, which hydrates with the
+  // server value and corrects itself on the next render.
+  const reduce = useReducedMotionSafe();
+  const [seen, setVisible] = useState(false);
+  const visible = seen || reduce;
 
   useEffect(() => {
     // Already resolved to visible above (reduced motion) — nothing left for
@@ -99,7 +103,7 @@ export function Reveal({
     <Component
       ref={ref}
       data-reveal
-      className={cn(visible && "diffo-rise", className)}
+      className={cn(seen && !reduce && "diffo-rise", className)}
       style={{
         ...style,
         "--rise-delay": `${delay}ms`,

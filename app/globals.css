@@ -27,7 +27,7 @@
   --color-ink: #0a0a0b; /* Not pure black, so photographs stay the darkest thing on screen */
   --color-paper: #faf9f7; /* Warm off-white, chosen to sit with the sunset photography */
   --color-paper-2: #f2f0ec;
-  --color-iris: #1a1ae6; /* PROVISIONAL — must be resampled from the vector logo (§16) */
+  --color-iris: #2e66f2; /* REDESIGN: a lighter, brighter royal blue than the original #1a1ae6. Still AA: 4.9:1 with white text, 4.6:1 on Paper. Resample against the vector logo (§16) before launch. */
   /* Functional colour, used inside forms only — DESIGN_SYSTEM.md §3.1: "used
      only inside forms, for validation errors. It appears nowhere else on the
      site." Added once the Join form (the site's first form) needed it. */
@@ -57,18 +57,17 @@
 
   /* --- Type families (DESIGN_SYSTEM §1.1) ------------------------------
      Wired to the next/font variables set in app/layout.js. */
-  --font-display: var(--font-bodoni), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
 
   /* --- Type scale (DESIGN_SYSTEM §1.2) ---------------------------------
      Fluid between the mobile and desktop values in the spec. Each token
      carries its own leading and tracking, so `text-display-xl` applies all
      three at once and the three can never drift apart.
 
-     HARD RULE: the three `display-*` sizes are Bodoni Moda and bottom out at
-     32px, because its hairline serifs collapse below that on low-DPI Android
-     (§1.1). Anything smaller is Inter — hence `lead`, `body`, `caption` and
-     `eyebrow` starting at 20px and below.
+     REDESIGN: the whole site is now Plus Jakarta Sans (display at 600,
+     text at 400). The old Bodoni-only 32px floor no longer applies, but the
+     scale is kept as-is so every page keeps its rhythm.
 
      Deferred until the components that need them: `statistic` and `heading`.
      `heading` is added below — the pillar and Events pages built after the
@@ -223,4 +222,77 @@ body {
     #000 var(--iris-r)
   );
   animation: diffo-iris 900ms var(--ease-focus) both;
+}
+
+/* ==========================================================================
+   REDESIGN — motion layer
+   The site now carries a bolder signature: liquid morphs, scroll-scrubbed
+   reveals and a live eye. Every keyframe below is still collapsed to its end
+   state by the reduced-motion rule above.
+   ========================================================================== */
+
+/* --- Morphing light (Give section) ----------------------------------------
+   Soft, heavily blurred shapes whose border-radius morphs continuously while
+   they drift and turn — a living gradient in Iris and dusk colours, the
+   palette of the paint-night photographs. Border-radius morphing is
+   composited cheaply; no canvas, no WebGL. */
+@keyframes diffo-blob-morph {
+  0%,
+  100% {
+    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  33% {
+    border-radius: 70% 30% 46% 54% / 30% 39% 61% 70%;
+    transform: translate3d(6%, -8%, 0) rotate(120deg) scale(1.08);
+  }
+  66% {
+    border-radius: 28% 72% 35% 65% / 62% 34% 66% 38%;
+    transform: translate3d(-7%, 5%, 0) rotate(240deg) scale(0.94);
+  }
+}
+
+.diffo-blob {
+  position: absolute;
+  filter: blur(70px);
+  opacity: 0.85;
+  animation: diffo-blob-morph 18s ease-in-out infinite;
+  will-change: transform, border-radius;
+}
+
+/* --- Rotating badge text ------------------------------------------------- */
+@keyframes diffo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.diffo-spin {
+  animation: diffo-spin 16s linear infinite;
+}
+
+/* --- Film grain -----------------------------------------------------------
+   A barely-there noise layer over dark sections, so large flat Ink areas
+   read as print rather than as an empty screen. */
+.diffo-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --- Text balance for display lines --------------------------------------- */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* --- Display weight (type redesign) ---------------------------------------
+   Plus Jakarta Sans is used for display lines too, so the display utility
+   carries its own weight: semibold reads premium at size without
+   shouting. Tracking stays with the per-element tracking utilities. */
+.font-display {
+  font-weight: 600;
 }
