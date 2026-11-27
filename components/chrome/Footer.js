@@ -1,6 +1,7 @@
 import { Section } from "@/components/layout/Section";
 import { Divider } from "@/components/layout/Divider";
 import { TextLink } from "@/components/primitives/TextLink";
+import { Wordmark } from "@/components/motion/EyeMark";
 import { site, footerNav, location } from "@/content/site";
 
 /**
@@ -75,19 +76,17 @@ export function Footer({ variant = "full" }) {
         </p>
       </div>
 
-      {/* The wordmark, full width, edge to edge — the last thing on the
-          page. A text placeholder until the vector logo lands
-          (ARCHITECTURE.md §10); at that point this becomes the SVG with the
-          iris as its final O, which is the entire point of the gesture.
-          `aria-hidden`: the wordmark is decorative repetition here, not new
-          information — the site's name is already the page `<title>` and
-          appears in the Nav's "DIFFO home" link. */}
-      <p
-        aria-hidden="true"
-        className="mt-16 leading-[0.8] font-display text-[22vw] tracking-[-0.04em] text-paper select-none md:mt-24"
-      >
-        {site.name}
-      </p>
+      {/* REDESIGN: the wordmark, full width, now drawn the way the logo is —
+          "DIFF" with a live eye as its final O. At this scale the eye is
+          the size of a face, and it follows the reader's pointer and
+          blinks: the page opened with an eye opening (the iris reveal) and
+          closes with one looking back. Decorative, so aria-hidden. */}
+      <div aria-hidden="true" className="mt-16 overflow-hidden select-none md:mt-24">
+        <Wordmark
+          tone="paper"
+          className="text-[24vw] leading-[0.8] tracking-[-0.04em] text-paper"
+        />
+      </div>
     </Section>
   );
 }
