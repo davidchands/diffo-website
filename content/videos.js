@@ -51,4 +51,27 @@ export const videos = [
     caption: "A five-a-side match, coastal pitch.",
     consent: "pending",
   },
+  {
+    // Supplied November 2026 as H.264 already (1024×576, landscape), so it
+    // is only remuxed with +faststart, not re-encoded.
+    id: "chamakweza-game",
+    src: "/videos/chamakweza-game.mp4",
+    poster: "/videos/chamakweza-game-poster.jpg",
+    posterWidth: 1024,
+    posterHeight: 576,
+    alt: "DIFFO volunteers and students playing a game around a row of chairs in the shade of a tree, the whole school gathered round to watch.",
+    caption: "Kitabu na Mimi at Chamakweza: the game, after the books.",
+    consent: "pending",
+  },
+  {
+    // A 13-second silent pan along the book tables, used as a muted loop.
+    id: "chamakweza-books",
+    src: "/videos/chamakweza-books.mp4",
+    poster: "/videos/chamakweza-books-poster.jpg",
+    posterWidth: 1024,
+    posterHeight: 576,
+    alt: "A slow pan along desks stacked with new textbooks, DIFFO signs taped to their fronts.",
+    caption: "The books, laid out at Chamakweza.",
+    consent: "pending",
+  },
 ];

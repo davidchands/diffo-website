@@ -393,6 +393,115 @@ export const photos = [
     consent: "pending",
     wallEligible: true,
   },
+  /* ------------------------------------------------------------------------
+     Kitabu na Mimi at Chamakweza — the second documented delivery.
+     Supplied by DIFFO, November 2026 (WhatsApp exports, already web-sized:
+     1080px on the long edge). A duplicate frame (WA00141, identical to
+     WA0014) was dropped. Partner signage on the tables reads "DIFFO" and
+     "FOCAYO"; FOCAYO's role is not described in copy until DIFFO confirms
+     it, and the PRIME Maggot banner in the background is a third party's
+     and is not referenced at all.
+     ------------------------------------------------------------------------ */
+  {
+    id: "chamakweza-books-and-students",
+    src: "/images/chamakweza/chamakweza-books-and-students.jpg",
+    width: 1080,
+    height: 810,
+    alt: "Students at Chamakweza crowd behind a long row of desks stacked with new textbooks, DIFFO signs taped to the front of each desk.",
+    caption: "Kitabu na Mimi at Chamakweza: the books, laid out for the students.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "chamakweza-textbooks",
+    src: "/images/chamakweza/chamakweza-textbooks.jpg",
+    width: 1080,
+    height: 810,
+    alt: "A desk piled with new secondary-school textbooks: Physics, Chemistry, Mathematics, Biology, Computer Science, English and Kiswahili, with a DIFFO sign on the front.",
+    caption: "Physics, Chemistry, Maths, Biology, Computer Science, Kiswahili.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "chamakweza-group",
+    src: "/images/chamakweza/chamakweza-group.jpg",
+    width: 1080,
+    height: 810,
+    alt: "DIFFO volunteers in white polo shirts standing in a line with teachers, the students of Chamakweza gathered behind them under a large tree.",
+    caption: "The DIFFO team with teachers and students at Chamakweza.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "chamakweza-certificate",
+    src: "/images/chamakweza/chamakweza-certificate.jpg",
+    width: 1080,
+    height: 608,
+    alt: "DIFFO volunteers, teachers and students standing together outdoors while two of them hold up a framed certificate.",
+    caption: "A certificate, presented on the day.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "chamakweza-team-celebrate",
+    src: "/images/chamakweza/chamakweza-team-celebrate.jpg",
+    width: 1080,
+    height: 810,
+    alt: "Six DIFFO volunteers in matching white polo shirts, arms around each other and grinning, in front of desks stacked with textbooks.",
+    caption: "The team, after the books were handed over.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "chamakweza-volunteers-trio",
+    src: "/images/chamakweza/chamakweza-volunteers-trio.jpg",
+    width: 810,
+    height: 1080,
+    alt: "Three smiling DIFFO volunteers under the leaves of a cashew tree, students seated in the shade behind them.",
+    caption: "Under the cashew tree at Chamakweza.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "chamakweza-student-and-volunteer",
+    src: "/images/chamakweza/chamakweza-student-and-volunteer.jpg",
+    width: 810,
+    height: 1080,
+    alt: "A laughing DIFFO volunteer with her arm around a smiling student in a grey polo shirt, other students around them in an open field.",
+    caption: "Not just a delivery: a day spent together.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "chamakweza-students",
+    src: "/images/chamakweza/chamakweza-students.jpg",
+    width: 810,
+    height: 1080,
+    alt: "A DIFFO volunteer posing with four students, three of them in white and pink hijabs, under a cloudy sky.",
+    caption: "Students and a volunteer at Chamakweza.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "chamakweza-portrait-drawing",
+    src: "/images/chamakweza/chamakweza-portrait-drawing.jpg",
+    width: 608,
+    height: 1080,
+    alt: "A smiling student in a hijab holding up a pencil portrait drawing, standing beside a young man holding a clipboard.",
+    caption: "A pencil portrait, shown off on the day.",
+    consent: "pending",
+    wallEligible: true,
+  },
+  {
+    id: "chamakweza-team",
+    src: "/images/chamakweza/chamakweza-team.jpg",
+    width: 810,
+    height: 1080,
+    alt: "Five DIFFO volunteers standing side by side in white polo shirts in front of a large tree, one giving a double thumbs-up.",
+    caption: "Part of the Chamakweza team.",
+    consent: "pending",
+    wallEligible: true,
+  },
 ];
 
 /** Every photograph currently eligible for the Wall — today, all of them. */

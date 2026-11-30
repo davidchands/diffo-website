@@ -15,7 +15,7 @@ export const heroCopy = {
   words: ["Chances.", "Choices.", "Changes."],
   eyebrow: "Different Focus Organization · Dar es Salaam · Since 2019",
   // INDICATIVE
-  lead: "A youth-led movement putting chances in front of young Tanzanians — through leadership, health and education.",
+  lead: "A youth-led movement putting chances in front of young Tanzanians through leadership, health and education.",
   primary: { href: "/join", label: "Give" },
   secondary: { href: "/join", label: "Volunteer" },
   scrollLabel: "Scroll to explore · DIFFO · ",
@@ -24,7 +24,7 @@ export const heroCopy = {
 export const statementCopy = {
   eyebrow: "Who we are",
   // INDICATIVE — built from the existing homepage statement.
-  text: "We don’t take the *center* *stage.* We are young Tanzanians, putting *chances* in front of other young Tanzanians — leadership, health and education, not as departments, but as things that actually happen, every week.",
+  text: "We don’t take the *center* *stage.* We are young Tanzanians, putting *chances* in front of other young Tanzanians. Leadership, health and education, not as departments, but as things that actually happen, every week.",
 };
 
 export const experiencesCopy = {
@@ -40,7 +40,7 @@ export const proofCopy = {
   items: [
     { value: 2019, label: "Founded in Dar es Salaam, 23 March" },
     { value: 200, label: "Textbooks delivered to Bethsaida Orphans’ Girls Secondary School" },
-    { value: 2020, label: "Best Organization of the Year — Endeavour Supremes Awards" },
+    { value: 2020, label: "Best Organization of the Year, Endeavour Supremes Awards" },
     { value: 3, label: "Pillars: leadership, health and education" },
   ],
 };
@@ -63,11 +63,13 @@ export const pillarsCopy = {
       href: "/education",
       tone: "sand",
       eyebrow: "Education",
-      title: "Kitabu na mimi",
-      subtitle: "A book and me",
-      body: "Two hundred textbooks, delivered to Bethsaida Orphans’ Girls Secondary School.",
+      // INDICATIVE — a general statement of what DIFFO does in education.
+      // The specific deliveries (Bethsaida, Chamakweza) are told on
+      // /education, one click away.
+      title: "Books in hands. Then a day to remember.",
+      body: "We get the right textbooks into Tanzanian schools that need them, then stay for the games, the questions and the conversations that make learning stick.",
       cta: "Explore education",
-      photo: "edu-textbooks",
+      photo: "chamakweza-books-and-students",
     },
     {
       href: "/health",
@@ -75,7 +77,7 @@ export const pillarsCopy = {
       eyebrow: "Health",
       title: "Changia damu, okoa maisha",
       subtitle: "Give blood, save a life",
-      body: "A blood drive with TAMSA and Rotaract — sickle-cell screening included.",
+      body: "A blood drive with TAMSA and Rotaract, with sickle-cell screening included.",
       cta: "Explore health",
       photo: "health-donor",
     },
@@ -114,7 +116,7 @@ export const giveCopy = {
       body: "Two hundred textbooks funded one delivery. The next one needs the same again.",
       action: "Give",
       href: "/join",
-      photo: "edu-textbook-boxes-detail",
+      photo: "chamakweza-textbooks",
     },
     {
       verb: "Bring your institution.",
