@@ -106,7 +106,7 @@ export default function EducationPage() {
                 <p className="text-eyebrow font-semibold tracking-[0.16em] text-ink/55 uppercase">
                   Kitabu na Mimi · 01
                 </p>
-                <h3 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.5rem)] leading-tight tracking-[-0.02em]">
+                <h3 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.5rem)] leading-tight tracking-[-0.012em]">
                   Chamakweza
                 </h3>
                 <p className="mt-4 text-body text-ink/72">
@@ -136,7 +136,7 @@ export default function EducationPage() {
                 <p className="text-eyebrow font-semibold tracking-[0.16em] text-ink/55 uppercase">
                   Kitabu na Mimi · 02
                 </p>
-                <h3 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.5rem)] leading-tight tracking-[-0.02em]">
+                <h3 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.5rem)] leading-tight tracking-[-0.012em]">
                   Bethsaida Orphans&rsquo; Girls Secondary School
                 </h3>
                 <p className="mt-4 text-body text-ink/72">
@@ -182,7 +182,7 @@ export default function EducationPage() {
                 posterWidth={game.posterWidth}
                 posterHeight={game.posterHeight}
                 caption={game.caption}
-                className="rounded-[24px]"
+                className="rounded-3xl"
               />
             </Reveal>
           </div>

@@ -84,7 +84,7 @@ export function Footer({ variant = "full" }) {
       <div aria-hidden="true" className="mt-16 overflow-hidden select-none md:mt-24">
         <Wordmark
           tone="paper"
-          className="text-[24vw] leading-[0.8] tracking-[-0.04em] text-paper"
+          className="text-[24vw] leading-[0.8] tracking-[-0.015em] text-paper"
         />
       </div>
     </Section>

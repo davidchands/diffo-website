@@ -149,7 +149,7 @@ export function MobileMenu({ id, open, onClose }) {
                     // Display M, so this is legitimately Bodoni: the family
                     // is only permitted at 32px and above
                     // (DESIGN_SYSTEM.md §1.1).
-                    "block py-2 font-display text-[clamp(2rem,9vw,2.5rem)] leading-[1.05] tracking-[-0.02em]",
+                    "block py-2 font-display text-[clamp(2rem,9vw,2.5rem)] leading-[1.05] tracking-[-0.012em]",
                     "transition-[opacity,transform] duration-[240ms] ease-focus",
                     "focus-visible:outline-paper",
                     open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",

@@ -70,7 +70,7 @@ export function VideoMorph({ video, left, right, caption }) {
   return (
     <section ref={ref} className="diffo-grain relative h-[240svh] bg-ink text-paper">
       <div className="sticky top-0 flex h-svh items-center justify-center overflow-hidden">
-        <h2 className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-between py-[7svh] md:flex-row md:justify-center md:gap-[max(min(36vw,440px),calc(46svh+2rem))] md:py-0 font-display text-[clamp(2.5rem,6.5vw,7.5rem)] leading-none tracking-[-0.04em] whitespace-nowrap mix-blend-difference">
+        <h2 className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-between py-[7svh] md:flex-row md:justify-center md:gap-[max(min(36vw,440px),calc(46svh+2rem))] md:py-0 font-display text-[clamp(2.5rem,6.5vw,7.5rem)] leading-none tracking-[-0.015em] whitespace-nowrap mix-blend-difference">
           <motion.span style={{ x: leftX, opacity: wordOpacity }}>{left}</motion.span>
           <motion.span style={{ x: rightX, opacity: wordOpacity }} className="italic">
             {right}

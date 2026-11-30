@@ -52,7 +52,7 @@ function SectionHeading({ eyebrow, heading, emphasis, tone = "ink", className = 
         <span className={`h-px w-10 ${tone === "ink" ? "bg-ink/40" : "bg-paper/50"}`} />
         {eyebrow}
       </Reveal>
-      <Reveal as="h2" delay={100} className="mt-6 max-w-[16ch] font-display text-[clamp(2.75rem,6.5vw,6.5rem)] leading-[0.94] tracking-[-0.035em] text-balance">
+      <Reveal as="h2" delay={100} className="mt-6 max-w-[16ch] font-display text-[clamp(2.75rem,6.5vw,6.5rem)] leading-[0.94] tracking-[-0.022em] text-balance">
         {heading} <em className="text-iris">{emphasis}</em>
       </Reveal>
     </div>
@@ -107,7 +107,7 @@ export default function Home() {
           <ScrollWords
             as="h2"
             text={statementCopy.text}
-            className="font-display text-[clamp(2.1rem,4.6vw,4.75rem)] leading-[1.04] tracking-[-0.025em] lg:col-span-9"
+            className="font-display text-[clamp(2.1rem,4.6vw,4.75rem)] leading-[1.04] tracking-[-0.015em] lg:col-span-9"
           />
         </div>
       </section>
@@ -121,7 +121,7 @@ export default function Home() {
             ratio="4 / 5"
           />
           <div className="lg:col-span-6">
-            <Reveal as="h2" className="font-display text-[clamp(2.5rem,5vw,5rem)] leading-[0.98] tracking-[-0.03em] text-balance">
+            <Reveal as="h2" className="font-display text-[clamp(2.5rem,5vw,5rem)] leading-[0.98] tracking-[-0.018em] text-balance">
               {experiencesCopy.heading} <em className="text-iris">{experiencesCopy.emphasis}</em>
             </Reveal>
             <Reveal as="p" delay={120} className="mt-8 max-w-[40ch] text-lead text-ink/72">
@@ -135,14 +135,14 @@ export default function Home() {
             items={experiencesCopy.marquee}
             baseVelocity={-2}
             className="py-2"
-            itemClassName="font-display text-[clamp(3.5rem,10vw,10rem)] leading-[1.05] tracking-[-0.04em] italic"
+            itemClassName="font-display text-[clamp(3.5rem,10vw,10rem)] leading-[1.05] tracking-[-0.015em] italic"
             separator="eye"
           />
           <VelocityMarquee
             items={experiencesCopy.marquee}
             baseVelocity={1.5}
             className="py-2 text-ink/15"
-            itemClassName="font-display text-[clamp(3.5rem,10vw,10rem)] leading-[1.05] tracking-[-0.04em]"
+            itemClassName="font-display text-[clamp(3.5rem,10vw,10rem)] leading-[1.05] tracking-[-0.015em]"
             separator="dot"
           />
         </div>
@@ -162,7 +162,7 @@ export default function Home() {
                 <dd>
                   <RollingNumber
                     value={item.value}
-                    className="block font-display text-[clamp(4rem,7vw,7rem)] leading-none tracking-[-0.04em]"
+                    className="block font-display text-[clamp(4rem,7vw,7rem)] leading-none tracking-[-0.015em]"
                   />
                   <p className="mt-5 max-w-[26ch] text-body text-ink/70" aria-hidden="true">
                     {item.label}

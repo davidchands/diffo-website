@@ -59,7 +59,7 @@ export function GiveSection({ eyebrow, headline, emphasis, body, primary, doors 
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 1.2, ease }}
-          className="mt-6 max-w-[14ch] font-display text-[clamp(3rem,8vw,8.5rem)] leading-[0.92] tracking-[-0.035em] text-balance"
+          className="mt-6 max-w-[14ch] font-display text-[clamp(3rem,8vw,8.5rem)] leading-[0.92] tracking-[-0.022em] text-balance"
         >
           {headline} <em className="text-[#a9c2ff]">{emphasis}</em>
         </motion.h2>
@@ -132,7 +132,7 @@ export function GiveSection({ eyebrow, headline, emphasis, body, primary, doors 
                   <div className="relative">
                     <h3
                       className={cn(
-                        "font-display text-[clamp(2rem,3.4vw,3.5rem)] leading-[0.95] tracking-[-0.02em] transition-opacity duration-500",
+                        "font-display text-[clamp(2rem,3.4vw,3.5rem)] leading-[0.95] tracking-[-0.012em] transition-opacity duration-500",
                         !open && "lg:max-w-[8ch]",
                       )}
                     >
