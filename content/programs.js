@@ -25,7 +25,7 @@ export const programs = [
     name: "Kitabu na Mimi",
     pillar: "education",
     description:
-      "Promoting quality education by getting real textbooks into students' hands, including a full delivery of Physics and Chemistry textbooks to Bethsaida Orphans' Girls Secondary School.",
+      "Promoting quality education by getting real textbooks into students' hands, then staying for the day: deliveries so far include Physics and Chemistry textbooks for Bethsaida Orphans' Girls Secondary School and a full spread of subjects for Chamakweza.",
     photoId: "edu-textbooks",
   },
   {
