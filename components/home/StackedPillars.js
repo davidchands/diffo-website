@@ -75,7 +75,7 @@ function PillarCard({ pillar, index, total, progress, range, targetScale }) {
           </div>
 
           <div>
-            <h3 className="font-display text-[clamp(2.75rem,6.2vw,6.5rem)] leading-[0.92] tracking-[-0.03em] text-balance">
+            <h3 className="font-display text-[clamp(2.75rem,6.2vw,6.5rem)] leading-[0.92] tracking-[-0.018em] text-balance">
               {pillar.title}
             </h3>
             {pillar.subtitle && (

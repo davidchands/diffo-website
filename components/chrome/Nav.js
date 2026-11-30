@@ -196,7 +196,7 @@ export function Nav({ variant, tone }) {
           <Link
             href="/"
             aria-label={navLabels.home}
-            className="text-[30px] tracking-[-0.02em] transition-opacity duration-[150ms] ease-focus hover:opacity-80 md:text-[32px]"
+            className="text-[30px] tracking-[-0.012em] transition-opacity duration-[150ms] ease-focus hover:opacity-80 md:text-[32px]"
           >
             <Wordmark tone={solid ? "ink" : "paper"} />
           </Link>

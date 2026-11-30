@@ -100,7 +100,7 @@ export function HomeHero({ media, words, eyebrow, lead, primary, secondary, scro
             initial={reduce ? false : { opacity: 0, y: 60, filter: "blur(12px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 1.3, ease, delay: 0.55 }}
-            className="font-display text-[clamp(4.25rem,15vw,15rem)] leading-[0.86] tracking-[-0.045em]"
+            className="font-display text-[clamp(4.25rem,15vw,15rem)] leading-[0.86] tracking-[-0.018em]"
           >
             <MorphText words={words} label={words.join(" ")} />
           </motion.h1>
