@@ -35,7 +35,7 @@ import { focusAreas, sdgFocus } from "@/content/organization";
 export const metadata = {
   title: "Education",
   description:
-    "Kitabu na Mimi: getting real textbooks into Tanzanian students' hands, then staying for the games and conversations that make the day stick. Deliveries at Chamakweza and Bethsaida.",
+    "Kitabu na Mimi: getting real textbooks into Tanzanian students' hands, then staying for the games and conversations that make the day stick. Deliveries include 580 books at Chamakweza, with FOCAYO and Feza Schools, and 200 textbooks at Bethsaida.",
 };
 
 const educationFocus = focusAreas.find((area) => area.name === "Education");
@@ -110,7 +110,8 @@ export default function EducationPage() {
                   Chamakweza
                 </h3>
                 <p className="mt-4 text-body text-ink/72">
-                  Textbooks across the subjects students actually sit:
+                  <strong className="font-semibold text-ink">580 books</strong>,
+                  donated in collaboration with FOCAYO and Feza Schools.
                   Physics, Chemistry, Mathematics, Biology, Computer
                   Science, English and Kiswahili, laid out desk by desk and
                   handed over to the students themselves.
@@ -281,7 +282,7 @@ export default function EducationPage() {
           items={[
             {
               q: "Which schools does Kitabu na Mimi work with?",
-              a: "So far this page documents two deliveries: Chamakweza, and Bethsaida Orphans' Girls Secondary School. The program is ongoing, and future schools are decided case by case.",
+              a: "So far this page documents two deliveries: 580 books at Chamakweza, donated with FOCAYO and Feza Schools, and 200 textbooks at Bethsaida Orphans' Girls Secondary School. The program is ongoing, and future schools are decided case by case.",
             },
             {
               q: "Can I recommend a school?",

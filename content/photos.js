@@ -397,9 +397,9 @@ export const photos = [
      Kitabu na Mimi at Chamakweza — the second documented delivery.
      Supplied by DIFFO, November 2026 (WhatsApp exports, already web-sized:
      1080px on the long edge). A duplicate frame (WA00141, identical to
-     WA0014) was dropped. Partner signage on the tables reads "DIFFO" and
-     "FOCAYO"; FOCAYO's role is not described in copy until DIFFO confirms
-     it, and the PRIME Maggot banner in the background is a third party's
+     WA0014) was dropped. DIFFO donated 580 books here in collaboration with
+     FOCAYO and Feza Schools (confirmed by DIFFO; FOCAYO's logo is on the
+     table signs). The PRIME Maggot banner in the background is a third party's
      and is not referenced at all.
      ------------------------------------------------------------------------ */
   {
@@ -408,7 +408,7 @@ export const photos = [
     width: 1080,
     height: 810,
     alt: "Students at Chamakweza crowd behind a long row of desks stacked with new textbooks, DIFFO signs taped to the front of each desk.",
-    caption: "Kitabu na Mimi at Chamakweza: the books, laid out for the students.",
+    caption: "Kitabu na Mimi at Chamakweza: 580 books, laid out for the students.",
     consent: "pending",
     wallEligible: true,
   },
@@ -417,7 +417,7 @@ export const photos = [
     src: "/images/chamakweza/chamakweza-textbooks.jpg",
     width: 1080,
     height: 810,
-    alt: "A desk piled with new secondary-school textbooks: Physics, Chemistry, Mathematics, Biology, Computer Science, English and Kiswahili, with a DIFFO sign on the front.",
+    alt: "A desk piled with new secondary-school textbooks, part of the 580 donated at Chamakweza: Physics, Chemistry, Mathematics, Biology, Computer Science, English and Kiswahili, with a DIFFO sign on the front.",
     caption: "Physics, Chemistry, Maths, Biology, Computer Science, Kiswahili.",
     consent: "pending",
     wallEligible: true,

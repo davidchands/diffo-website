@@ -71,7 +71,7 @@ export const videos = [
     posterWidth: 1024,
     posterHeight: 576,
     alt: "A slow pan along desks stacked with new textbooks, DIFFO signs taped to their fronts.",
-    caption: "The books, laid out at Chamakweza.",
+    caption: "580 books, laid out at Chamakweza.",
     consent: "pending",
   },
 ];
