@@ -75,22 +75,13 @@ export default function JoinPage() {
               Nothing needs to be polished.
             </Prose>
           </Reveal>
-          <Reveal delay={80}>
-            <h3 className="font-sans text-heading font-semibold text-ink">
-              We reply on WhatsApp
-            </h3>
-            <Prose className="mt-2 max-w-none text-ink/72">
-              That&rsquo;s the number you give us below, not email, so check
-              the number twice before you send it.
-            </Prose>
-          </Reveal>
           <Reveal delay={120}>
             <h3 className="font-sans text-heading font-semibold text-ink">
               No experience required
             </h3>
             <Prose className="mt-2 max-w-none text-ink/72">
-              Some of our best volunteers started with nothing but the
-              Saturday free. The programs teach the rest.
+              Some of our best volunteers started with nothing but a free
+              Saturday.
             </Prose>
           </Reveal>
         </div>
